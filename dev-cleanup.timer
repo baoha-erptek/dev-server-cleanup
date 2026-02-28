@@ -1,0 +1,15 @@
+[Unit]
+Description=Daily Dev Server Cleanup Timer
+Documentation=file:///home/odoo/odoo_dev/odoo_hr_mrp/scripts/dev-server-cleanup.sh
+
+[Timer]
+# 2:00 AM Vietnamese Time = 19:00 UTC
+OnCalendar=*-*-* 19:00:00
+# Also run 15 minutes after boot
+OnBootSec=15min
+# Run missed runs on next boot
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

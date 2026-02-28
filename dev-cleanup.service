@@ -1,0 +1,12 @@
+[Unit]
+Description=Dev Server Resource Cleanup
+Documentation=file:///home/odoo/odoo_dev/odoo_hr_mrp/scripts/dev-server-cleanup.sh
+
+[Service]
+Type=oneshot
+ExecStart=/home/odoo/odoo_dev/odoo_hr_mrp/scripts/dev-server-cleanup.sh --quiet
+Environment=HOME=/home/odoo
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:/home/odoo/.local/bin:/home/odoo/.nvm/versions/node/v22.14.0/bin
+TimeoutStartSec=300
+Nice=19
+IOSchedulingClass=idle
